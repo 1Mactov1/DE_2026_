@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список товаров</h2>
+
+<!-- Фильтры и поиск (только для менеджера/админа) -->
+{% if session.user_role in ['admin', 'manager'] %}
+<form id="filter-form" method="get">
+    <input type="text" name="q" placeholder="Поиск..." value="{{ current_query }}"
+           oninput="this.form.submit()">
+    <select name="supplier" onchange="this.form.submit()">
+        <option value="">Все поставщики</option>
+        {% for s in suppliers %}
+            <option value="{{ s }}" {% if current_supplier == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <select name="sort" onchange="this.form.submit()">
+        <option value="">Без сортировки</option>
+        <option value="asc" {% if current_sort == 'asc' %}selected{% endif %}>По возрастанию кол-ва</option>
+        <option value="desc" {% if current_sort == 'desc' %}selected{% endif %}>По убыванию кол-ва</option>
+    </select>
+</form>
+{% endif %}
+
+<!-- Таблица товаров -->
+<table>
+    <tr>
+        <th>Фото</th>
+        <th>Наименование</th>
+        <th>Категория</th>
+        <th>Описание</th>
+        <th>Производитель</th>
+        <th>Поставщик</th>
+        <th>Цена</th>
+        <th>Ед.изм.</th>
+        <th>Кол-во</th>
+        <th>Скидка</th>
+        {% if session.user_role == 'admin' %}<th>Действия</th>{% endif %}
+    </tr>
+    {% for toy in toys %}
+    <tr class="{% if toy.discount > 15 %}discount-high{% endif %}
+               {% if toy.stock == 0 %}out-of-stock{% endif %}">
+        <td><img src="{{ toy.image_path if toy.image_path else url_for('static', filename='images/default.png') }}"
+                 alt="фото" width="100"></td>
+        <td>{{ toy.name }}</td>
+        <td>{{ toy.category }}</td>
+        <td>{{ toy.description }}</td>
+        <td>{{ toy.manufacturer }}</td>
+        <td>{{ toy.supplier }}</td>
+        <td>
+            {% if toy.discount > 0 %}
+                <span class="old-price">{{ toy.price }}</span>
+                {{ toy.get_discounted_price() }}
+            {% else %}
+                {{ toy.price }}
+            {% endif %}
+        </td>
+        <td>{{ toy.unit }}</td>
+        <td>{{ toy.stock }}</td>
+        <td>{{ toy.discount }}%</td>
+        {% if session.user_role == 'admin' %}
+        <td>
+            <a href="{{ url_for('edit_product', id=toy.id) }}">Ред.</a>
+            <a href="{{ url_for('delete_product', id=toy.id) }}" onclick="return confirm('Удалить?')">Удалить</a>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% if session.user_role == 'admin' %}
+    <a href="{{ url_for('add_product') }}">Добавить товар</a>
+{% endif %}
+{% endblock %}

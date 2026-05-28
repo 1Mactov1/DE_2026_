@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список заказов</h2>
+<table>
+    <tr>
+        <th>ID заказа</th>
+        <th>Товар</th>
+        <th>Статус</th>
+        <th>Адрес доставки</th>
+        <th>Дата заказа</th>
+        <th>Дата выдачи</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.toy_name }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.address }}</td>
+        <td>{{ order.order_date }}</td>
+        <td>{{ order.delivery_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

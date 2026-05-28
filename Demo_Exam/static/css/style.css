@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+.navbar { background: #333; padding: 10px; margin-bottom: 20px; }
+.navbar a { color: white; margin-right: 15px; text-decoration: none; }
+.user-info { float: right; color: white; }
+.flashes { color: red; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+.discount-high { background-color: #2E8B57; }
+.out-of-stock { background-color: lightblue; }
+.old-price { text-decoration: line-through; color: red; margin-right: 5px; }

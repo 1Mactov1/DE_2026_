@@ -1,0 +1,4 @@
+login,password,full_name,role
+admin,21232f297a57a5a743894a0e4a801fc3,Администратор,admin
+manager,21232f297a57a5a743894a0e4a801fc3,Менеджер,manager
+client,21232f297a57a5a743894a0e4a801fc3,Клиент,client
