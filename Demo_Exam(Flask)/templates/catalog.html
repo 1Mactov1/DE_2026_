@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Каталог книг{% endblock %}
+{% block content %}
+<h1>Книги</h1>
+
+{% if not user %}
+    <p><a href="{{ url_for('login') }}">Вернуться на страницу входа</a></p>
+{% endif %}
+
+{% if user and user.role in ['manager', 'admin'] %}
+    <form method="GET" action="{{ url_for('catalog') }}" id="filter-form">
+        <div>
+            <label>Поиск: <input type="text" name="search" value="{{ search }}" oninput="this.form.submit()"></label>
+        </div>
+        <div>
+            <label>Поставщик:
+                <select name="supplier" onchange="this.form.submit()">
+                    <option value="">Все поставщики</option>
+                    {% for s in suppliers %}
+                        <option value="{{ s }}" {% if supplier_selected == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <div>
+            <label>Сортировка по количеству:
+                <select name="sort" onchange="this.form.submit()">
+                    <option value="">Без сортировки</option>
+                    <option value="stock_asc" {% if sort_selected == 'stock_asc' %}selected{% endif %}>По возрастанию</option>
+                    <option value="stock_desc" {% if sort_selected == 'stock_desc' %}selected{% endif %}>По убыванию</option>
+                </select>
+            </label>
+        </div>
+    </form>
+    {% if user.role == 'admin' %}
+        <a href="{{ url_for('add_book') }}"><button>Добавить книгу</button></a>
+    {% endif %}
+{% endif %}
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Фото</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Описание</th>
+            <th>Производитель</th>
+            <th>Поставщик</th>
+            <th>Цена</th>
+            <th>Ед. изм.</th>
+            <th>Кол-во</th>
+            <th>Скидка</th>
+            {% if user and user.role == 'admin' %}
+                <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+            {% set discount = book.discount|float %}
+            {% set stock = book.stock|int %}
+            {% set price_with_discount = book.price * (100 - discount) / 100 if discount > 0 else book.price %}
+            {% set row_class = '' %}
+            {% if discount > 15 %}
+                {% set row_class = 'discount-high' %}
+            {% elif stock == 0 %}
+                {% set row_class = 'out-of-stock' %}
+            {% endif %}
+            <tr class="{{ row_class }}">
+                <td><img src="{{ url_for('static', filename='picture.png') }}" alt="Фото" width="100"></td>
+                <td>{{ book.name }}</td>
+                <td>{{ book.category }}</td>
+                <td>{{ book.description }}</td>
+                <td>{{ book.manufacturer }}</td>
+                <td>{{ book.supplier }}</td>
+                <td>
+                    {% if discount > 0 %}
+                        <span style="text-decoration: line-through; color: red;">{{ book.price }}</span>
+                        <span style="color: black;">{{ price_with_discount|round(2) }}</span>
+                    {% else %}
+                        {{ book.price }}
+                    {% endif %}
+                </td>
+                <td>{{ book.unit }}</td>
+                <td>{{ book.stock }}</td>
+                <td>{{ book.discount }}%</td>
+                {% if user and user.role == 'admin' %}
+                    <td>
+                        <a href="{{ url_for('edit_book', id=book.id) }}">Редактировать</a>
+                        <form method="POST" action="{{ url_for('delete_book', id=book.id) }}" style="display:inline;" onsubmit="return confirm('Удалить книгу?')">
+                            <button type="submit">Удалить</button>
+                        </form>
+                    </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

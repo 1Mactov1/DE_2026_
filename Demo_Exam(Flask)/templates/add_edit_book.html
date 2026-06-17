@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'add' %}Добавление книги{% else %}Редактирование книги{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if mode == 'add' %}Добавить книгу{% else %}Редактировать книгу{% endif %}</h1>
+<form method="POST">
+    <label>Название: <input type="text" name="name" value="{{ book.name if book else '' }}" required></label><br>
+    <label>Категория:
+        <select name="category">
+            <option value="">-- Выберите --</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}" {% if book and book.category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Описание: <textarea name="description">{{ book.description if book else '' }}</textarea></label><br>
+    <label>Производитель: <input type="text" name="manufacturer" value="{{ book.manufacturer if book else '' }}"></label><br>
+    <label>Поставщик:
+        <select name="supplier">
+            <option value="">-- Выберите --</option>
+            {% for sup in suppliers %}
+                <option value="{{ sup }}" {% if book and book.supplier == sup %}selected{% endif %}>{{ sup }}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Цена: <input type="number" step="0.01" min="0" name="price" value="{{ book.price if book else '' }}" required></label><br>
+    <label>Единица измерения: <input type="text" name="unit" value="{{ book.unit if book else '' }}"></label><br>
+    <label>Количество: <input type="number" min="0" name="stock" value="{{ book.stock if book else '' }}" required></label><br>
+    <label>Скидка (%): <input type="number" step="0.1" min="0" max="100" name="discount" value="{{ book.discount if book else '' }}"></label><br>
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{{ url_for('catalog') }}">Назад к каталогу</a>
+{% endblock %}

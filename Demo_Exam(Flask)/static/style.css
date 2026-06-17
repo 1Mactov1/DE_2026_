@@ -1,0 +1,106 @@
+/* Руководство по стилю */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #FFFFFF;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #FFFFFF;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ABCFCE;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.user-info {
+    font-weight: bold;
+}
+
+.user-info a {
+    margin-left: 15px;
+    color: #546F94;
+    text-decoration: none;
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+}
+.flashes li {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+.flashes .success { background: #d4edda; color: #155724; }
+.flashes .danger { background: #f8d7da; color: #721c24; }
+.flashes .info { background: #d1ecf1; color: #0c5460; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #FFFFFF;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #ABCFCE;
+}
+
+/* Подсветка строк */
+.discount-high {
+    background-color: #2E8B57 !important;
+}
+.out-of-stock {
+    background-color: #87CEEB !important;
+}
+
+/* Акцентные кнопки */
+button, .btn {
+    background-color: #546F94;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover, .btn:hover {
+    opacity: 0.8;
+}
+
+/* Формы */
+form label {
+    display: inline-block;
+    width: 150px;
+    margin-top: 8px;
+}
+form input, form select, form textarea {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #aaa;
+    width: 250px;
+}
+form textarea {
+    width: 250px;
+    height: 60px;
+}
